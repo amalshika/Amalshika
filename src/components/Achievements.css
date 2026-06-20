@@ -1,0 +1,83 @@
+.achievements__timeline {
+  margin-top: 3rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.achievements__timeline::before {
+  content: '';
+  position: absolute;
+  left: 27px;
+  top: 0;
+  bottom: 0;
+  width: 1.5px;
+  background: linear-gradient(var(--color-border-strong), transparent 95%);
+}
+
+.achievements__item {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+.achievements__icon {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  color: var(--color-violet);
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border-strong);
+  box-shadow: 0 0 18px -4px rgba(168, 85, 247, 0.5);
+  animation: iconFloat 5s ease-in-out infinite;
+}
+
+.achievements__item:nth-child(even) .achievements__icon {
+  animation-delay: 1.2s;
+}
+
+@keyframes iconFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.achievements__body {
+  flex: 1;
+  padding: 1.5rem 1.75rem;
+}
+
+.achievements__category {
+  font-family: var(--font-display);
+  font-size: var(--fs-tiny);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-lilac);
+}
+
+.achievements__title {
+  font-size: 1.15rem;
+  margin: 0.4rem 0 0.5rem;
+}
+
+.achievements__detail {
+  color: var(--color-muted);
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+@media (max-width: 600px) {
+  .achievements__timeline::before {
+    left: 22px;
+  }
+  .achievements__icon {
+    width: 44px;
+    height: 44px;
+    font-size: 1.05rem;
+  }
+}
